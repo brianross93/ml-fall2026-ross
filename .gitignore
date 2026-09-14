@@ -1,0 +1,40 @@
+# Local data: keep access documentation in version control.
+/data/*
+!/data/README.md
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.parquet
+*.feather
+*.npy
+*.npz
+*.shp
+*.shx
+*.dbf
+*.prj
+*.cpg
+*.gpkg
+*.geojson
+*.tif
+*.tiff
+*.las
+*.laz
+*.zip
+
+# Environments, credentials, and caches.
+.env
+.env.*
+!.env.example
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+
+# Reports are explicitly allowed.
+!/reports/*.pdf
