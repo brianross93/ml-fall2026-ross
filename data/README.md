@@ -1,86 +1,99 @@
-# Data sources
+# Data
 
-## 1. Documented mineral occurrences: USGS MRDS
+All inputs are public, observed datasets. No synthetic data is used.
 
-**Source:** U.S. Geological Survey, Mineral Resources Data System.  
-**Access:** https://mrdata.usgs.gov/mrds/
+`data/processed/cells.csv` is committed. It is the 1 km grid-cell table that
+every model reads (1,993 rows; one row per cell with its features, labels and
+coverage flags), so the experiments run from a clean clone without any
+download. The raw files are not committed: together they are about 135 MB, and
+the repository keeps access instructions instead. To rebuild `cells.csv`, place
+the raw files as listed below and run `python -m src.build_dataset`.
 
-Use the MRDS bulk-download option to obtain the CSV and its metadata. Keep the original download unchanged in local storage, record the retrieval date and SHA-256 checksum, and retain the supplied metadata. The metadata packaged with the existing project copy identifies edition 20160315.
+## Raw files and where they go
 
-### Inspected local copy
-
-| Selection | Records |
-|---|---:|
-| Full MRDS CSV, all commodities | 304,632 |
-| Records with state equal to Colorado | 17,669 |
-| Colorado records listing Gold in any commodity field | 6,165 |
-| Gold records with county equal to Gunnison | 378 |
-
-These are source-record counts from the existing copy inspected in September 2026. They precede geographic validation, eligibility filtering, deduplication, and grid aggregation. The Gunnison count uses the recorded county text.
-
-The CSV contains 46 columns. Key fields include:
-
-| Field | Type | Use |
+| Path under `data/raw/` | Source | Used for |
 |---|---|---|
-| dep_id | Text identifier | Track source records and duplicate review |
-| site_name | Text | Record review |
-| latitude, longitude | Numeric, decimal degrees, WGS84 | Assign records to grid cells |
-| state, county | Text | Initial geographic filtering and location checks |
-| commod1, commod2, commod3 | Commodity lists | Select records listing Gold |
-| dev_stat | Category | Review occurrence, prospect, mine, and plant records |
-| dep_type | Text | Review deposit type, including lode and placer |
-| hrock_type, alteration, ore_ctrl | Text | Source-record context |
-| ref, url | Text | Trace supporting references and record pages |
+| `mrds/mrds-csv.zip` | USGS Mineral Resources Data System, bulk CSV download, edition 20160315. https://mrdata.usgs.gov/mrds/ | Gold-occurrence labels |
+| `rs37/GM_MapUnitPolys.*`, `rs37/GM_ContactsAndFaults.*` | Colorado Geological Survey Resource Series 37, Gunnison County, 2022 GIS compilation (`RS-37_Gunnison_County_Geology_Map-open` folder of the download). https://doi.org/10.58783/cgs.rs37.xdoz4005 | Geology features |
+| `geochem/usgs_geochem_sediment.geojson` | USGS geochemical data release (https://doi.org/10.5066/P1FXE9GK), sediment samples inside the study rectangle, exported from the USGS `Geochem_features` feature service with the fields `sample_source`, `primary_class`, `date_collect` and `<element>_ppm` | Stream-sediment features |
+| `midblock/CO_MID_{rtp,hg_rtp,vg_rtp,k,th,u}.tif` | USGS airborne magnetic and radiometric survey, Colorado Mineral Belt Mid Block, 2023 (https://doi.org/10.5066/P13GZYNT), 50 m GeoTIFF grids from the contractor grid folder | Geophysics features |
 
-Initial selection: state equals Colorado and at least one comma-separated commodity list contains Gold, matched without case sensitivity. Keep the original record identifiers.
+`results/data_manifest.json` records the size and SHA-256 of every raw file
+that produced the committed table. Retrieval of the local copies: MRDS,
+RS-37 and the sediment export on 14 August 2026; airborne grids on
+18 August 2026.
 
-MRDS commodity fields supply the response-label evidence. Site-level ore descriptions and other occurrence-derived fields will be excluded from the independent geological predictor set.
+## Study area and grid
 
-### Label preparation and limitations
+Rectangle 106.80°W to 106.35°W, 38.58°N to 39.02°N (about 1,909 km²), gridded
+at 1 km in NAD83 / UTM zone 13N (EPSG:26913). 1,993 cells intersect the
+rectangle. Edge cells are clipped to the rectangle.
 
-1. Check coordinates against the study boundary and review county-coordinate conflicts.
-2. Review plants and ambiguous records before defining qualifying occurrences.
-3. Group duplicate or nearby records according to a documented rule.
-4. Assign qualifying records to cells in the projected analysis grid.
-5. Set the cell label to 1 for at least one qualifying record, and 0 for none.
+A cell enters the study when all three hold:
 
-The Colorado gold subset has 5,205 distinct coordinate pairs. Coordinate coincidence can reflect duplicate descriptions, shared locations, or limited source precision. Deposit type is blank in 5,233 of the 6,165 records. The main scope is documented gold occurrence; a lode-only analysis would need additional deposit classification.
+- at least 50 % of the cell has valid airborne pixels;
+- at least 50 % of the cell is covered by RS-37 map units (the map stops at the
+  Gunnison County line, so cells east of the Continental Divide drop out);
+- it is not a placer-only cell.
 
-Exploration effort, reporting practices, and location error affect these labels. A cell with no record can still contain undiscovered or unreported gold. Several nearby records can also belong to one mineral system.
+That leaves 1,095 study cells, 48 of them gold cells. `results/data_audit.json`
+holds every count.
 
-## 2. Geological predictors: USGS Colorado geological maps
+## Labels
 
-**Source:** USGS Open-File Report 2005-1351, Preliminary Integrated Geologic Map Databases for the United States, Central States, Colorado.  
-**Access:** https://pubs.usgs.gov/of/2005/1351/
+MRDS records inside the rectangle whose commodity lists include gold: 164
+records at 114 distinct coordinates. Records closer than 150 m are linked into
+one cluster (single linkage): 106 clusters. A cluster is placer when any of its
+records has deposit type "Placer" or "placer" in the site name: 25 clusters,
+removed. Of the 81 remaining clusters, 24 include a record typed vein or
+replacement and 57 have no deposit type.
 
-Download the Colorado geology, fault, and dike layers and the accompanying metadata and unit-description tables. The existing project uses COgeol_dd, COfaults_dd, and COdikes_dd. Retain all shapefile companion files together.
+- `label` = 1 when the cell holds at least one non-placer cluster record.
+- `label_known_lode` = 1 when the cell holds a cluster with a vein or
+  replacement record.
+- A 0 means no qualifying MRDS record. It does not mean gold is absent.
 
-| Layer | Mapped features in the inspected copy |
-|---|---:|
-| Rock-unit polygons | 7,335 |
-| Fault-line segments | 11,505 |
-| Dike-line segments | 1,309 |
+MRDS site names appear only in `data/processed/gold_records.csv`, which is
+rebuilt locally and not committed. `cells.csv` holds no names or narrative
+fields.
 
-The rock-unit layer contains 11 attribute columns plus polygon geometry. Useful attributes include ROCKTYPE1, ROCKTYPE2, UNIT_AGE, ORIG_LABEL, UNIT_LINK, and SOURCE. Faults supply line geometry and map codes; dikes additionally contain DIKE_LITH and DIKE_AGE.
+## Features (24 before encoding)
 
-The source CRS is NAD27 (EPSG:4267). Reproject map and occurrence layers to a common metric CRS before calculating areas, lengths, and distances. The proposed grid uses NAD83 / Conus Albers (EPSG:5070).
+| Group | Columns | Definition |
+|---|---|---|
+| Geology | `dominant_unit` | RS-37 map unit with the largest area in the cell (categorical) |
+| | `unit_count` | number of map units in the cell |
+| | `fault_dist_m`, `contact_dist_m` | distance from the cell centre to the nearest mapped fault / contact |
+| | `fault_density`, `contact_density` | mapped length per mapped area, km per km² |
+| Geochemistry | `chem_Ag`, `chem_As`, `chem_Sb`, `chem_Bi`, `chem_Pb`, `chem_Zn` | median concentration (ppm) of stream and stream/river sediment samples located in the cell |
+| | `chem_<element>_missing` | 1 when the cell has no usable value for that element |
+| Geophysics | `mag_rtp_median` | median reduced-to-pole magnetic intensity |
+| | `mag_hg_mean`, `mag_vg_absmean` | mean horizontal gradient, mean absolute vertical gradient |
+| | `rad_k_median`, `rad_th_median`, `rad_u_median` | median potassium, thorium, uranium |
 
-Candidate features include rock-type area fractions, geological age fractions, fault length per cell area, and distances to dikes or intrusive units. Final feature definitions and feature counts will be recorded with the preprocessing code.
+`chem_n_samples` (sediment samples in the cell) is kept for the coverage-only
+check and is not a model input in the main comparison.
 
-UNIT_AGE is missing in 291 rock polygons, and ROCKTYPE2 is missing in 2,228. Blank secondary lithology can mean that no second rock type was recorded. Map scale and unit generalization limit the detail supported by these layers.
+### Sediment values below the detection limit
 
-## 3. Study boundary and optional extensions
+The export stores a value below the detection limit as the negative of that
+limit. A fixed rule, set before modelling and never fitted, handles them: the
+value is kept as half the limit when the limit is at or below a per-element
+threshold (Ag 1, As 10, Sb 3, Bi 1, Pb 5, Zn 100 ppm, close to the typical
+detected value in this area) and is treated as not measured otherwise. The
+1979 NURE samples report silver and bismuth only as "less than 5 ppm", so those
+two elements are missing in about 94 % of study cells.
 
-The existing project also holds a USGS state-boundary layer used to clip Colorado. The boundary source, version, and checksum will be fixed in the study data manifest before grid generation.
+### Notes on the airborne grids
 
-Existing geochemistry and Colorado Mineral Belt airborne magnetic/radiometric data may support later feature comparisons. Availability varies across Colorado. They are outside the initial geology-only model specification until their coverage and measurement definitions are audited.
+The three magnetic grids carry a local coordinate system without an EPSG code;
+their extents match the radiometric grids, which are WGS 84 / UTM zone 13N.
+They are read as UTM 13N coordinates. The difference between WGS 84 and NAD83
+UTM is about a metre and is ignored at a 1 km cell size.
 
-## Storage, access, and privacy
+## Licences and redistribution
 
-The inputs are real-world data. No synthetic dataset is planned.
-
-The source pages provide public access. Review each download's metadata, attribution requirements, and any third-party terms before redistribution. This repository contains access instructions rather than data copies.
-
-MRDS includes historical names and narrative descriptions. Modeling will use location-based features and occurrence labels; personal names, contact details, and unnecessary narrative fields will stay outside the training table.
-
-Downloaded CSV, Excel, GIS, imagery, and raster files are excluded by .gitignore. Store raw and processed files locally under data/raw/ and data/processed/. Preserve retrieval dates, checksums, CRS, and preprocessing decisions in a versioned manifest when the study dataset is assembled.
+USGS products are in the public domain. The Colorado Geological Survey
+publication is free to download; the repository redistributes only quantities
+derived from it (unit codes, distances and densities per cell), not the map
+files. Check the CGS terms before publishing the raw map data anywhere.

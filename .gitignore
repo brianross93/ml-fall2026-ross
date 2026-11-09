@@ -1,6 +1,10 @@
-# Local data: keep access documentation in version control.
+# Local data: keep access documentation and the small derived cell table in
+# version control; raw downloads stay local (see data/README.md).
 /data/*
 !/data/README.md
+!/data/processed/
+/data/processed/*
+!/data/processed/cells.csv
 *.csv
 *.tsv
 *.xlsx
@@ -36,5 +40,7 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# Reports are explicitly allowed.
+# Result tables, the derived cell table and reports are explicitly allowed.
+!/results/*.csv
+!/data/processed/cells.csv
 !/reports/*.pdf

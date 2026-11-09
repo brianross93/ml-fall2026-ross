@@ -1,0 +1,205 @@
+{
+  "block_km": 6.0,
+  "development": {
+    "cells": 871,
+    "positives": 32,
+    "known_lode_positives": 14,
+    "blocks": 40,
+    "blocks_with_positives": 15,
+    "prevalence": 0.0367
+  },
+  "test": {
+    "cells": 224,
+    "positives": 16,
+    "known_lode_positives": 7,
+    "blocks": 8,
+    "blocks_with_positives": 1,
+    "prevalence": 0.0714
+  },
+  "outer_fold_positives": {
+    "min": 6,
+    "median": 6.0,
+    "max": 7
+  },
+  "outer_fold_cells": {
+    "min": 160,
+    "max": 190
+  },
+  "outer_folds": [
+    {
+      "repeat": 0,
+      "fold": 0,
+      "cells": 171,
+      "positives": 6,
+      "known_lode_positives": 3
+    },
+    {
+      "repeat": 0,
+      "fold": 1,
+      "cells": 169,
+      "positives": 6,
+      "known_lode_positives": 1
+    },
+    {
+      "repeat": 0,
+      "fold": 2,
+      "cells": 175,
+      "positives": 7,
+      "known_lode_positives": 5
+    },
+    {
+      "repeat": 0,
+      "fold": 3,
+      "cells": 189,
+      "positives": 6,
+      "known_lode_positives": 2
+    },
+    {
+      "repeat": 0,
+      "fold": 4,
+      "cells": 167,
+      "positives": 7,
+      "known_lode_positives": 3
+    },
+    {
+      "repeat": 1,
+      "fold": 0,
+      "cells": 179,
+      "positives": 7,
+      "known_lode_positives": 4
+    },
+    {
+      "repeat": 1,
+      "fold": 1,
+      "cells": 174,
+      "positives": 6,
+      "known_lode_positives": 2
+    },
+    {
+      "repeat": 1,
+      "fold": 2,
+      "cells": 188,
+      "positives": 7,
+      "known_lode_positives": 4
+    },
+    {
+      "repeat": 1,
+      "fold": 3,
+      "cells": 167,
+      "positives": 6,
+      "known_lode_positives": 1
+    },
+    {
+      "repeat": 1,
+      "fold": 4,
+      "cells": 163,
+      "positives": 6,
+      "known_lode_positives": 3
+    },
+    {
+      "repeat": 2,
+      "fold": 0,
+      "cells": 160,
+      "positives": 7,
+      "known_lode_positives": 3
+    },
+    {
+      "repeat": 2,
+      "fold": 1,
+      "cells": 186,
+      "positives": 6,
+      "known_lode_positives": 3
+    },
+    {
+      "repeat": 2,
+      "fold": 2,
+      "cells": 166,
+      "positives": 6,
+      "known_lode_positives": 2
+    },
+    {
+      "repeat": 2,
+      "fold": 3,
+      "cells": 186,
+      "positives": 6,
+      "known_lode_positives": 2
+    },
+    {
+      "repeat": 2,
+      "fold": 4,
+      "cells": 173,
+      "positives": 7,
+      "known_lode_positives": 4
+    },
+    {
+      "repeat": 3,
+      "fold": 0,
+      "cells": 161,
+      "positives": 6,
+      "known_lode_positives": 3
+    },
+    {
+      "repeat": 3,
+      "fold": 1,
+      "cells": 182,
+      "positives": 7,
+      "known_lode_positives": 4
+    },
+    {
+      "repeat": 3,
+      "fold": 2,
+      "cells": 190,
+      "positives": 7,
+      "known_lode_positives": 4
+    },
+    {
+      "repeat": 3,
+      "fold": 3,
+      "cells": 166,
+      "positives": 6,
+      "known_lode_positives": 3
+    },
+    {
+      "repeat": 3,
+      "fold": 4,
+      "cells": 172,
+      "positives": 6,
+      "known_lode_positives": 0
+    },
+    {
+      "repeat": 4,
+      "fold": 0,
+      "cells": 183,
+      "positives": 7,
+      "known_lode_positives": 4
+    },
+    {
+      "repeat": 4,
+      "fold": 1,
+      "cells": 173,
+      "positives": 6,
+      "known_lode_positives": 3
+    },
+    {
+      "repeat": 4,
+      "fold": 2,
+      "cells": 170,
+      "positives": 6,
+      "known_lode_positives": 1
+    },
+    {
+      "repeat": 4,
+      "fold": 3,
+      "cells": 171,
+      "positives": 7,
+      "known_lode_positives": 3
+    },
+    {
+      "repeat": 4,
+      "fold": 4,
+      "cells": 174,
+      "positives": 6,
+      "known_lode_positives": 3
+    }
+  ]
+}

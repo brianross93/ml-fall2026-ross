@@ -1,0 +1,73 @@
+{
+  "rectangle_km2": 1908.8,
+  "grid_cells_intersecting": 1993,
+  "sediment_records": 1360,
+  "sediment_coordinates": 1267,
+  "sediment_censoring": {
+    "Ag": {
+      "not_reported": 62,
+      "detected": 118,
+      "below_limit_kept_as_half_limit": 347,
+      "below_limit_dropped_as_uninformative": 833
+    },
+    "As": {
+      "not_reported": 208,
+      "detected": 445,
+      "below_limit_kept_as_half_limit": 689,
+      "below_limit_dropped_as_uninformative": 18
+    },
+    "Sb": {
+      "not_reported": 73,
+      "detected": 99,
+      "below_limit_kept_as_half_limit": 1114,
+      "below_limit_dropped_as_uninformative": 74
+    },
+    "Bi": {
+      "not_reported": 62,
+      "detected": 187,
+      "below_limit_kept_as_half_limit": 278,
+      "below_limit_dropped_as_uninformative": 833
+    },
+    "Pb": {
+      "not_reported": 62,
+      "detected": 1281,
+      "below_limit_kept_as_half_limit": 17,
+      "below_limit_dropped_as_uninformative": 0
+    },
+    "Zn": {
+      "not_reported": 62,
+      "detected": 1064,
+      "below_limit_kept_as_half_limit": 178,
+      "below_limit_dropped_as_uninformative": 56
+    }
+  },
+  "mrds_records_total": 304632,
+  "gold_records": 164,
+  "gold_distinct_coordinates": 114,
+  "gold_clusters": 106,
+  "placer_clusters": 25,
+  "non_placer_clusters": 81,
+  "non_placer_clusters_known_lode": 24,
+  "non_placer_clusters_unknown_type": 57,
+  "cells_airborne_covered": 1250,
+  "cells_geology_covered": 1609,
+  "cells_both_covered": 1115,
+  "cells_placer_only_excluded": 20,
+  "cells_in_study": 1095,
+  "positive_cells_all_grid": 72,
+  "positive_cells_in_study": 48,
+  "positive_cells_in_study_known_lode": 21,
+  "positive_cells_in_study_unknown_type_only": 27,
+  "prevalence_in_study": 0.0438,
+  "cells_in_study_with_sediment_sample": 291,
+  "chem_missing_fraction_in_study": {
+    "Ag": 0.94,
+    "As": 0.759,
+    "Sb": 0.742,
+    "Bi": 0.938,
+    "Pb": 0.737,
+    "Zn": 0.74
+  },
+  "dominant_units_in_study": 22,
+  "non_placer_clusters_in_study_cells": 56
+}

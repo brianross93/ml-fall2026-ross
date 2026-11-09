@@ -1,0 +1,25 @@
+{
+  "leader_by_mean_ap": "logreg",
+  "tied_with_leader": [
+    "logreg",
+    "logreg_kmeans",
+    "rf",
+    "knn",
+    "logreg_poly2",
+    "adaboost",
+    "gmm_anomaly",
+    "gmm_classifier"
+  ],
+  "selected": "logreg",
+  "selected_vs_baseline": {
+    "a": "logreg",
+    "b": "baseline",
+    "mean_diff": 0.17434855577626898,
+    "sd_diff": 0.08849541614581678,
+    "ci_low": 0.07599091045946484,
+    "ci_high": 0.27270620109307314,
+    "folds_a_better": 25,
+    "folds": 25
+  },
+  "beats_baseline_at_95": true
+}

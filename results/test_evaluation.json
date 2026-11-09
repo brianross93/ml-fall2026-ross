@@ -1,0 +1,39 @@
+{
+  "model": "logreg",
+  "params": {
+    "clf__C": 0.3,
+    "clf__l1_ratio": 1.0,
+    "clf__class_weight": null
+  },
+  "development_cv_ap_at_selected_params": 0.24473341956980313,
+  "test_cells": 224,
+  "test_positives": 16,
+  "test_blocks": 8,
+  "test_blocks_with_positives": 1,
+  "baseline_ap": 0.07142857142857142,
+  "baseline_recall_top10": 0.1,
+  "metrics": {
+    "ap": 0.4668429688999145,
+    "roc_auc": 0.8780048076923077,
+    "recall_top10": 0.5
+  },
+  "bootstrap_95_cell_level": {
+    "ap": [
+      0.26911490864571525,
+      0.6924990704068141
+    ],
+    "roc_auc": [
+      0.8085862379807693,
+      0.9396033653846154
+    ],
+    "recall_top10": [
+      0.25,
+      0.6875
+    ]
+  },
+  "metrics_known_lode_only": {
+    "ap": 0.2667165182571345,
+    "roc_auc": 0.8228021978021978,
+    "recall_top10": 0.42857142857142855
+  }
+}

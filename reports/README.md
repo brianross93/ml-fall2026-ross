@@ -1,24 +1,30 @@
 # Reports
 
-Place the final 2–3-page proposal PDF here, excluding its references from the page count.
+Milestone PDFs as submitted.
 
-Before tagging Milestone 1:
+| Milestone | File | Tag |
+|---|---|---|
+| 1. Research problem and dataset proposal | `Brian_Ross_Milestone_1_Proposal.pdf` | `milestone-1` |
+| 2. Applied methods and model comparison | `Brian_Ross_Milestone_2_Report.pdf` | `milestone-2` |
 
-- Confirm the required filename and citation style from the course project overview.
-- Check single-column layout, 11–12 pt body text, and 1-inch margins.
-- Include the explicit research question, literature synthesis, course relevance, data description, and study limitations.
-- Confirm that the repository directory layout matches the overview.
-- Commit the finished PDF and supporting documentation.
+Every number in the Milestone 2 report comes from a file in `results/`:
 
-Then create and publish the annotated tag:
+| Report item | Source file |
+|---|---|
+| Record, cluster and cell counts | `results/data_audit.json` |
+| Split sizes and positives per fold | `results/split_summary.json` |
+| Table 1, model comparison | `results/model_comparison.csv`, `results/paired_differences.csv` |
+| Table 2, sensitivity experiments | `results/sensitivity.csv` |
+| Held-out test result | `results/test_evaluation.json` |
+| Spatial dependence figures in Section 2 | `results/spatial_dependence.csv` |
+| Figures 1 to 3 | `results/figures/` |
+
+Format: PDF, single column, 11 to 12 pt body font, 1-inch margins, APA 7
+citations, name and milestone number in the header.
+
+Before tagging:
 
 ```sh
-git tag -a milestone-1 -m "Milestone 1"
-git push origin milestone-1
+git tag -a milestone-2 -m "Milestone 2 submission"
+git push origin milestone-2
 ```
-
-Upload the PDF to the LMS and paste the repository URL into the submission comment:
-
-https://github.com/brianross93/ml-fall2026-ross
-
-The proposal PDF and submission tag are pending.

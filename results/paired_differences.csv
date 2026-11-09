@@ -1,0 +1,10 @@
+a,b,mean_diff,sd_diff,ci_low,ci_high,folds_a_better,folds
+logreg,logreg_kmeans,0.0021,0.0610,-0.0656,0.0699,7,25
+logreg,rf,0.0151,0.0740,-0.0671,0.0974,13,25
+logreg,knn,0.0593,0.0802,-0.0298,0.1484,21,25
+logreg,logreg_poly2,0.0705,0.0881,-0.0274,0.1683,21,25
+logreg,adaboost,0.0758,0.0994,-0.0347,0.1863,20,25
+logreg,gmm_anomaly,0.0816,0.0976,-0.0268,0.1901,19,25
+logreg,gmm_classifier,0.0957,0.1000,-0.0154,0.2068,19,25
+logreg,tree,0.1371,0.0920,0.0349,0.2394,23,25
+logreg,baseline,0.1743,0.0885,0.0760,0.2727,25,25

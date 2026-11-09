@@ -1,0 +1,74 @@
+{
+  "data/raw/mrds/mrds-csv.zip": {
+    "bytes": 25791223,
+    "sha256": "31be4baaa86b082787bc74989146183db21badf7157db39b3f0a6fe0b38a5477"
+  },
+  "data/raw/geochem/usgs_geochem_sediment.geojson": {
+    "bytes": 664299,
+    "sha256": "2e29683112a329101ae24bd78ab2bf57195dfdaa2bbd35e359d8795c4b25101c"
+  },
+  "data/raw/rs37/GM_ContactsAndFaults.cpg": {
+    "bytes": 5,
+    "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824"
+  },
+  "data/raw/rs37/GM_ContactsAndFaults.dbf": {
+    "bytes": 2316230,
+    "sha256": "ea4586448968956c26023fe0cad886e18c8d087502a25199043e3f60048b4f2f"
+  },
+  "data/raw/rs37/GM_ContactsAndFaults.prj": {
+    "bytes": 425,
+    "sha256": "a5c36df1e7e680f4616e1dd3658d310813d31048d5fa08dcbaadcc9f129b0ff7"
+  },
+  "data/raw/rs37/GM_ContactsAndFaults.shp": {
+    "bytes": 714036,
+    "sha256": "b5d711308a8e3a2c11a20202f548ee4aa978922234c6ab0e60faf25e29138e37"
+  },
+  "data/raw/rs37/GM_ContactsAndFaults.shx": {
+    "bytes": 17812,
+    "sha256": "4cc7713e09b3f42da63cd4ac792432d0f632c0098c430ad9647166cc350c2301"
+  },
+  "data/raw/rs37/GM_MapUnitPolys.cpg": {
+    "bytes": 5,
+    "sha256": "3ad3031f5503a4404af825262ee8232cc04d4ea6683d42c5dd0a2f2a27ac9824"
+  },
+  "data/raw/rs37/GM_MapUnitPolys.dbf": {
+    "bytes": 571100,
+    "sha256": "43289de083d0b762e98534178ede6e69bd4792c8f97dfdd1ad0737e6b001a078"
+  },
+  "data/raw/rs37/GM_MapUnitPolys.prj": {
+    "bytes": 425,
+    "sha256": "a5c36df1e7e680f4616e1dd3658d310813d31048d5fa08dcbaadcc9f129b0ff7"
+  },
+  "data/raw/rs37/GM_MapUnitPolys.shp": {
+    "bytes": 1108648,
+    "sha256": "4b5870875ffb5b89654c26b5eefdfc8b1e3bcc49cfcd3df60b8ccec7b9f30200"
+  },
+  "data/raw/rs37/GM_MapUnitPolys.shx": {
+    "bytes": 6132,
+    "sha256": "a73c4c3ecacaba3df6c5949217d25682510548f785b0fa5956c4f91ed8d80e17"
+  },
+  "data/raw/midblock/CO_MID_rtp.tif": {
+    "bytes": 17825738,
+    "sha256": "b8916462d815faa7164c970ecd8cc1baa7f9f90f10c79f8a4964cde2ddb6b15d"
+  },
+  "data/raw/midblock/CO_MID_hg_rtp.tif": {
+    "bytes": 17825716,
+    "sha256": "d3b7aa1c75c303f82048e9710b9637fac27f34290028314d79990c6a71da4325"
+  },
+  "data/raw/midblock/CO_MID_vg_rtp.tif": {
+    "bytes": 17825738,
+    "sha256": "61dcef2a569e2a529b1921b2c70a073501e6a4a6a9e1cafab9b778cdc7461d42"
+  },
+  "data/raw/midblock/CO_MID_k.tif": {
+    "bytes": 17899886,
+    "sha256": "252aee87e03b63610de6cf90d0dca8bac02d8726bf0b42eeeb558e99c5f8a1ab"
+  },
+  "data/raw/midblock/CO_MID_th.tif": {
+    "bytes": 17899846,
+    "sha256": "35ba0c3694959acdfa7d80151f76bc9bbeb49b4ee90ea2c32e80be18cd86eebb"
+  },
+  "data/raw/midblock/CO_MID_u.tif": {
+    "bytes": 17899864,
+    "sha256": "76e1b7c8460b2c568c8ff4ce2a35420a9cfa589b138086bfb6d3ed70936018f8"
+  }
+}
