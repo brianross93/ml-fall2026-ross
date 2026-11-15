@@ -17,7 +17,7 @@ Every number in the Milestone 2 report comes from a file in `results/`:
 | Table 2, model comparison | `results/model_comparison.csv`, `results/course_metrics_cv.csv`, `results/paired_differences.csv` |
 | F1 gap in Section 5 | `results/course_metrics_paired.csv` |
 | Table 3, test confusion matrix | `results/course_metrics_test.json` |
-| Table 4, sensitivity experiments | `results/sensitivity.csv` |
+| Milestone 1 feedback checks (Section 1) | `results/sensitivity.csv` |
 | Held-out test AP, ROC AUC, bootstrap | `results/test_evaluation.json` |
 | k-means silhouette and inertia (Section 4) | `results/kmeans_diagnostics.csv` |
 | Spatial dependence figures in Section 2 | `results/spatial_dependence.csv` |
