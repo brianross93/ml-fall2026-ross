@@ -17,26 +17,48 @@ folds of repeated spatial-block cross-validation, with hyperparameters chosen
 by inner spatial cross-validation. Values are mean ± standard deviation across
 the 25 folds.
 
-| Model | Configurations | Average precision | ROC-AUC | Recall in top 10 % | AP gap to logistic regression [95 % CI] |
-| --- | --- | --- | --- | --- | --- |
-| Logistic regression (L1/L2) | 24 | 0.211 ± 0.089 | 0.721 ± 0.068 | 0.284 ± 0.125 | reference |
-| Logistic regression + k-means features | 24 | 0.209 ± 0.093 | 0.734 ± 0.066 | 0.309 ± 0.138 | 0.002 [-0.066, 0.070] |
-| Random forest | 16 | 0.196 ± 0.090 | 0.731 ± 0.058 | 0.369 ± 0.187 | 0.015 [-0.067, 0.097] |
-| k-nearest neighbours | 20 | 0.152 ± 0.081 | 0.636 ± 0.116 | 0.215 ± 0.144 | 0.059 [-0.030, 0.148] |
-| Logistic regression + degree-2 terms | 24 | 0.141 ± 0.087 | 0.608 ± 0.148 | 0.239 ± 0.159 | 0.070 [-0.027, 0.168] |
-| AdaBoost (shallow trees) | 24 | 0.135 ± 0.092 | 0.635 ± 0.114 | 0.264 ± 0.144 | 0.076 [-0.035, 0.186] |
-| Anomaly detection (GMM density) | 16 | 0.130 ± 0.042 | 0.625 ± 0.068 | 0.268 ± 0.122 | 0.082 [-0.027, 0.190] |
-| GMM class-conditional densities | 18 | 0.115 ± 0.055 | 0.602 ± 0.119 | 0.243 ± 0.159 | 0.096 [-0.015, 0.207] |
-| Decision tree | 24 | 0.074 ± 0.038 | 0.584 ± 0.097 | 0.192 ± 0.096 | 0.137 [0.035, 0.239] |
-| Prevalence baseline | 1 | 0.037 ± 0.003 | 0.500 ± 0.000 | 0.103 ± 0.002 | 0.174 [0.076, 0.273] |
+**Ranking metrics.** Average precision (AP) is the primary metric.
 
-The top three models are tied within the measured variability. Logistic
-regression is selected as the simplest of the tied models. Scored once on the
-held-out test blocks (224 cells, 16 gold cells, all in one block), it reaches
-an average precision of 0.467 against a chance level of 0.071, a ROC-AUC of
-0.878 and a recall of 0.50 in the top 10 % of cells.
+| Model | Configurations | Average precision | ROC AUC | AP gap to logistic regression [95 % CI] |
+| --- | --- | --- | --- | --- |
+| Logistic regression (L1/L2) | 24 | 0.211 ± 0.089 | 0.721 ± 0.068 | reference |
+| Logistic regression + k-means features | 24 | 0.209 ± 0.093 | 0.734 ± 0.066 | 0.002 [-0.066, 0.070] |
+| Random forest | 16 | 0.196 ± 0.090 | 0.731 ± 0.058 | 0.015 [-0.067, 0.097] |
+| k-nearest neighbours | 20 | 0.152 ± 0.081 | 0.636 ± 0.116 | 0.059 [-0.030, 0.148] |
+| Logistic regression + degree-2 terms | 24 | 0.141 ± 0.087 | 0.608 ± 0.148 | 0.070 [-0.027, 0.168] |
+| AdaBoost (shallow trees) | 24 | 0.135 ± 0.092 | 0.635 ± 0.114 | 0.076 [-0.035, 0.186] |
+| Anomaly detection (GMM density) | 16 | 0.130 ± 0.042 | 0.625 ± 0.068 | 0.082 [-0.027, 0.190] |
+| GMM class-conditional densities | 18 | 0.115 ± 0.055 | 0.602 ± 0.119 | 0.096 [-0.015, 0.207] |
+| Decision tree | 24 | 0.074 ± 0.038 | 0.584 ± 0.097 | 0.137 [0.035, 0.239] |
+| Prevalence baseline | 1 | 0.037 ± 0.003 | 0.500 ± 0.000 | 0.174 [0.076, 0.273] |
+
+**Decision metrics.** A cell is called positive when it is in the top 10 % of
+scores in its fold (precision@k with k = 10 %). Calling every cell negative
+has an accuracy of 0.963.
+
+| Model | Precision | Recall | F1 | Accuracy |
+| --- | --- | --- | --- | --- |
+| Logistic regression (L1/L2) | 0.103 ± 0.049 | 0.284 ± 0.125 | 0.151 ± 0.070 | 0.882 ± 0.009 |
+| Logistic regression + k-means features | 0.112 ± 0.052 | 0.310 ± 0.138 | 0.165 ± 0.075 | 0.884 ± 0.010 |
+| Random forest | 0.133 ± 0.070 | 0.369 ± 0.187 | 0.196 ± 0.101 | 0.888 ± 0.014 |
+| k-nearest neighbours | 0.079 ± 0.057 | 0.215 ± 0.144 | 0.115 ± 0.081 | 0.877 ± 0.011 |
+| Logistic regression + degree-2 terms | 0.086 ± 0.055 | 0.239 ± 0.159 | 0.126 ± 0.081 | 0.878 ± 0.012 |
+| AdaBoost (shallow trees) | 0.097 ± 0.058 | 0.264 ± 0.144 | 0.142 ± 0.083 | 0.880 ± 0.011 |
+| Anomaly detection (GMM density) | 0.096 ± 0.044 | 0.268 ± 0.122 | 0.141 ± 0.064 | 0.880 ± 0.009 |
+| GMM class-conditional densities | 0.086 ± 0.055 | 0.243 ± 0.159 | 0.127 ± 0.081 | 0.878 ± 0.013 |
+| Decision tree | 0.070 ± 0.036 | 0.192 ± 0.095 | 0.102 ± 0.052 | 0.875 ± 0.007 |
+| Prevalence baseline | 0.037 ± 0.003 | 0.103 ± 0.002 | 0.054 ± 0.003 | 0.868 ± 0.003 |
+
+The top three models are tied within the measured variability on every
+metric. Logistic regression is selected as the simplest of the tied models.
+Scored once on the held-out test blocks (224 cells, 16 gold cells, all in one
+block), it reaches an average precision of 0.467 against a chance level of
+0.071 and a ROC AUC of 0.878. With the top 10 % of test cells called positive
+it finds 8 of the 16 gold cells with 15 false positives (precision 0.35,
+recall 0.50, F1 0.41).
 
 Source files: `results/model_comparison.csv`, `results/paired_differences.csv`,
+`results/course_metrics_cv.csv`, `results/course_metrics_test.json`,
 `results/test_evaluation.json`. Sensitivity experiments (feature groups,
 deposit-type uncertainty, unlabeled gold, background choice, airborne
 footprint) are in `results/sensitivity.csv`.
@@ -60,6 +82,7 @@ pip install -r requirements.txt
 python -m src.run_experiments        # main comparison, about 25 min on 2 cores
 python -m src.run_sensitivity        # sensitivity experiments, about 55 min
 python -m src.final_test --force     # reproduces the committed test result
+python -m src.course_metrics         # precision, recall, F1, accuracy from saved scores
 python -m src.make_figures
 jupyter nbconvert --to notebook --execute --inplace notebooks/*.ipynb
 ```
@@ -105,6 +128,7 @@ slides/                 Milestone 4 presentation
 | `src/run_experiments.py` | main comparison and model selection |
 | `src/run_sensitivity.py` | sensitivity experiments |
 | `src/final_test.py` | single evaluation on the held-out blocks |
+| `src/course_metrics.py` | confusion-matrix metrics and k-means diagnostics from saved scores |
 | `src/make_figures.py` | report figures |
 
 ## Visibility

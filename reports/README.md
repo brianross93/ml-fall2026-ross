@@ -13,9 +13,14 @@ Every number in the Milestone 2 report comes from a file in `results/`:
 |---|---|
 | Record, cluster and cell counts | `results/data_audit.json` |
 | Split sizes and positives per fold | `results/split_summary.json` |
-| Table 1, model comparison | `results/model_comparison.csv`, `results/paired_differences.csv` |
-| Table 2, sensitivity experiments | `results/sensitivity.csv` |
-| Held-out test result | `results/test_evaluation.json` |
+| Table 1, applied techniques and their grids | `src/models.py` (`catalogue`) |
+| Table 2, ranking metrics | `results/model_comparison.csv`, `results/paired_differences.csv` |
+| Table 3, decision metrics at the top 10 % | `results/course_metrics_cv.csv` |
+| F1 and precision gaps in Section 5 | `results/course_metrics_paired.csv` |
+| Table 4, test confusion matrix | `results/course_metrics_test.json` |
+| Table 5, sensitivity experiments | `results/sensitivity.csv` |
+| Held-out test AP, ROC AUC, bootstrap | `results/test_evaluation.json` |
+| k-means silhouette and inertia (Section 4) | `results/kmeans_diagnostics.csv` |
 | Spatial dependence figures in Section 2 | `results/spatial_dependence.csv` |
 | Figures 1 to 3 | `results/figures/` |
 
