@@ -18,8 +18,8 @@ Outputs (results/):
     course_metrics_folds.csv   one row per model x repeat x outer fold
     course_metrics_cv.csv      mean +/- SD over the 25 outer folds
     cutoff_sweep_cv.csv        precision / recall / F1 at the top 5, 10, 20 %
-    course_metrics_paired.csv  F1 and precision of each model against logistic
-                               regression, with the corrected 95 % interval
+    course_metrics_paired.csv  F1 and precision against the selected model
+                               (default: logreg), with corrected 95 % intervals
     course_metrics_test.json   confusion matrix and metrics on the test blocks
     kmeans_diagnostics.csv     inertia and silhouette for k = 2 ... 12
 """
@@ -136,9 +136,12 @@ def main() -> None:
     summary = summarise(main_cut, cv_folds)
     summary.to_csv(C.RESULTS / "course_metrics_cv.csv", float_format="%.6f")
 
-    paired = pd.DataFrame([{**paired_difference(main_cut, m, "logreg", metric), "metric": metric}
+    selection_path = C.RESULTS / "selection.json"
+    reference = (json.loads(selection_path.read_text())["selected"]
+                 if selection_path.exists() else "logreg")
+    paired = pd.DataFrame([{**paired_difference(main_cut, m, reference, metric), "metric": metric}
                            for metric in ("f1", "precision")
-                           for m in summary.index if m != "logreg"])
+                           for m in summary.index if m != reference])
     paired.to_csv(C.RESULTS / "course_metrics_paired.csv", index=False, float_format="%.6f")
 
     sweep = (folds.groupby(["model", "cutoff"], sort=False)[["precision", "recall", "f1"]]

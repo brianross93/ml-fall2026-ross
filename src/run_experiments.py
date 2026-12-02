@@ -15,6 +15,7 @@ Outputs (results/):
 """
 from __future__ import annotations
 
+import argparse
 import json
 import time
 
@@ -89,6 +90,10 @@ def select_model(rows: pd.DataFrame, summary: pd.DataFrame) -> dict:
 
 
 def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--n-jobs", type=int, default=2)
+    args = ap.parse_args()
+
     C.RESULTS.mkdir(exist_ok=True)
     cells = load_cells()
     dev, g_dev, test, g_test = development_set(cells)
@@ -98,7 +103,7 @@ def main() -> None:
     spec = catalogue(C.ALL_FEATURES)
     names = list(spec)
     t0 = time.time()
-    rows, oof = nested_cv(dev, g_dev, C.ALL_FEATURES, names)
+    rows, oof = nested_cv(dev, g_dev, C.ALL_FEATURES, names, n_jobs=args.n_jobs)
     print(f"nested CV finished in {time.time() - t0:.0f} s")
 
     rows.to_csv(C.RESULTS / "cv_folds.csv", index=False, float_format="%.6g")

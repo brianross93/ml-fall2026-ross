@@ -2,7 +2,7 @@
 
 Every model receives the same encoded inputs. Every learned preprocessing step
 (rare-category grouping, one-hot encoding, median imputation, standardisation,
-polynomial expansion, k-means features) sits inside the scikit-learn Pipeline,
+polynomial expansion, k-means features, PCA) sits inside the scikit-learn Pipeline,
 so it is re-fitted on the training part of every fold and never sees
 evaluation cells.
 
@@ -18,15 +18,20 @@ import pandas as pd
 from sklearn.base import BaseEstimator, ClassifierMixin, TransformerMixin
 from sklearn.cluster import KMeans
 from sklearn.compose import ColumnTransformer
+from sklearn.decomposition import PCA
 from sklearn.dummy import DummyClassifier
-from sklearn.ensemble import AdaBoostClassifier, RandomForestClassifier
+from sklearn.ensemble import AdaBoostClassifier, GradientBoostingClassifier, RandomForestClassifier
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression
 from sklearn.mixture import GaussianMixture
+from sklearn.naive_bayes import BernoulliNB, GaussianNB
 from sklearn.neighbors import KNeighborsClassifier
+from sklearn.neural_network import MLPClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, PolynomialFeatures, StandardScaler
+from sklearn.svm import SVC
 from sklearn.tree import DecisionTreeClassifier
+from sklearn.utils.validation import check_array, check_is_fitted, check_X_y
 
 from . import config as C
 
@@ -66,6 +71,45 @@ def preprocessor(features, poly_degree: int = 1, numeric_only: bool = False):
         if flags:
             parts.append(("flags", "passthrough", flags))
     return ColumnTransformer(parts, verbose_feature_names_out=False)
+
+
+class MixedNaiveBayes(BaseEstimator, ClassifierMixin):
+    """Gaussian numeric likelihood, optionally combined with binary likelihood."""
+
+    def __init__(self, n_num, var_smoothing=1e-9, bernoulli_alpha=None):
+        self.n_num = n_num
+        self.var_smoothing = var_smoothing
+        self.bernoulli_alpha = bernoulli_alpha
+
+    def fit(self, X, y):
+        X, y = check_X_y(X, y)
+        if not 0 < self.n_num <= X.shape[1]:
+            raise ValueError("n_num must be between 1 and the number of columns")
+        self.classes_ = np.unique(y)
+        if not np.array_equal(self.classes_, [0, 1]):
+            raise ValueError("MixedNaiveBayes requires both classes 0 and 1")
+        self.n_features_in_ = X.shape[1]
+        self.gaussian_ = GaussianNB(var_smoothing=self.var_smoothing).fit(
+            X[:, :self.n_num], y)
+        self.bernoulli_ = None
+        if self.bernoulli_alpha is not None and self.n_num < X.shape[1]:
+            self.bernoulli_ = BernoulliNB(alpha=self.bernoulli_alpha, binarize=None).fit(
+                X[:, self.n_num:], y)
+        return self
+
+    def decision_function(self, X):
+        check_is_fitted(self, "gaussian_")
+        X = check_array(X)
+        if X.shape[1] != self.n_features_in_:
+            raise ValueError("Number of columns differs from the fitted inputs")
+        logp = self.gaussian_.predict_log_proba(X[:, :self.n_num])
+        prior = np.log(self.gaussian_.class_prior_)
+        score = logp[:, 1] - logp[:, 0] - (prior[1] - prior[0])
+        if self.bernoulli_ is not None:
+            logp = self.bernoulli_.predict_log_proba(X[:, self.n_num:])
+            prior = self.bernoulli_.class_log_prior_
+            score += logp[:, 1] - logp[:, 0] - (prior[1] - prior[0])
+        return score
 
 
 class KMeansFeatures(BaseEstimator, TransformerMixin):
@@ -213,9 +257,44 @@ def catalogue(features, seed: int = C.SEED) -> dict:
         pipe(GMMDensityAnomaly(random_state=seed), numeric_only=True),
         _grid(clf__n_components=[1, 2, 4, 8], clf__covariance_type=["diag", "full"],
               clf__reg_covar=[0.001, 0.01]))
+    num = split_columns(features)[1]
+    spec["nb"] = (
+        "Naïve Bayes (Gaussian / mixed)",
+        lambda: Pipeline([("pre", preprocessor(features)),
+                          ("clf", MixedNaiveBayes(n_num=len(num)))]),
+        _grid(clf__var_smoothing=[1e-9, 1e-6, 1e-4, 1e-2, 0.1, 0.5],
+              clf__bernoulli_alpha=[None, 0.5, 1.0, 2.0]))
+    spec["svm_linear"] = (
+        "Support vector machine (linear)",
+        pipe(SVC(kernel="linear", random_state=seed)),
+        _grid(clf__C=[0.001, 0.003, 0.01, 0.03, 0.1, 0.3, 1.0, 3.0],
+              clf__class_weight=[None, "balanced"]))
+    spec["svm_rbf"] = (
+        "Support vector machine (RBF)",
+        pipe(SVC(kernel="rbf", random_state=seed)),
+        _grid(clf__C=[0.1, 0.3, 1.0, 3.0], clf__gamma=["scale", 0.01, 0.003],
+              clf__class_weight=[None, "balanced"]))
+    spec["mlp"] = (
+        "Shallow neural network (MLP)",
+        pipe(MLPClassifier(solver="lbfgs", max_iter=500, random_state=seed)),
+        _grid(clf__hidden_layer_sizes=[(8,), (16,), (32,)],
+              clf__alpha=[0.01, 0.1, 1.0, 10.0], clf__activation=["relu", "tanh"]))
+    spec["logreg_pca"] = (
+        "Logistic regression + PCA",
+        lambda: Pipeline([("pre", preprocessor(features)),
+                          ("pca", PCA(random_state=seed)),
+                          ("clf", _logreg(seed))]),
+        _grid(pca__n_components=[4, 8, 12, 16], clf__C=[0.03, 0.1, 0.3],
+              clf__class_weight=[None, "balanced"]))
+    spec["gboost"] = (
+        "Gradient boosting",
+        pipe(GradientBoostingClassifier(random_state=seed)),
+        _grid(clf__max_depth=[1, 2], clf__n_estimators=[50, 150],
+              clf__learning_rate=[0.03, 0.1, 0.3], clf__subsample=[0.7, 1.0]))
     return spec
 
 
 # Order used to break near-ties in model selection: simplest first.
-SIMPLICITY_ORDER = ["logreg", "tree", "knn", "gmm_classifier", "logreg_kmeans",
-                    "logreg_poly2", "rf", "adaboost", "gmm_anomaly"]
+SIMPLICITY_ORDER = ["logreg", "nb", "svm_linear", "tree", "knn", "gmm_classifier",
+                    "logreg_pca", "logreg_kmeans", "logreg_poly2", "svm_rbf", "rf",
+                    "adaboost", "gboost", "mlp", "gmm_anomaly"]

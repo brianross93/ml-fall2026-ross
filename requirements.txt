@@ -16,3 +16,5 @@ nbformat==5.11.1
 nbconvert==7.17.2
 nbclient==0.11.0
 ipykernel==7.4.0
+# only needed to run the unit tests
+pytest==9.2.0

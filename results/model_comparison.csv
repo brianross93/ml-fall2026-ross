@@ -2,9 +2,15 @@ model,label,grid_size,folds,ap_mean,ap_sd,roc_auc_mean,roc_auc_sd,recall_top10_m
 logreg,Logistic regression (L1/L2),24,25,0.2111,0.0892,0.7207,0.0677,0.2838,0.1254,0.0353
 logreg_kmeans,Logistic regression + k-means features,24,25,0.2090,0.0930,0.7342,0.0663,0.3095,0.1383,0.0193
 rf,Random forest,16,25,0.1960,0.0904,0.7314,0.0578,0.3686,0.1869,0.0187
+logreg_pca,Logistic regression + PCA,24,25,0.1915,0.0773,0.7154,0.0938,0.3295,0.1461,0.0136
+svm_rbf,Support vector machine (RBF),24,25,0.1831,0.0935,0.7141,0.0686,0.3505,0.1539,0.0182
+nb,Naïve Bayes (Gaussian / mixed),24,25,0.1794,0.0964,0.6815,0.0873,0.3552,0.1472,0.0297
+mlp,Shallow neural network (MLP),24,25,0.1733,0.0897,0.7051,0.0952,0.2667,0.1338,0.0255
+svm_linear,Support vector machine (linear),16,25,0.1627,0.0914,0.6908,0.0923,0.3076,0.1676,0.0370
 knn,k-nearest neighbours,20,25,0.1518,0.0811,0.6364,0.1161,0.2149,0.1443,0.0183
 logreg_poly2,Logistic regression + degree-2 terms,24,25,0.1407,0.0870,0.6080,0.1477,0.2390,0.1593,0.0413
-adaboost,AdaBoost (shallow trees),24,25,0.1353,0.0922,0.6354,0.1141,0.2638,0.1440,0.0414
+adaboost,AdaBoost (shallow trees),24,25,0.1310,0.0905,0.6371,0.1152,0.2638,0.1440,0.0405
+gboost,Gradient boosting,24,25,0.1299,0.0567,0.7035,0.0804,0.2863,0.1635,0.0234
 gmm_anomaly,Anomaly detection (GMM density),16,25,0.1295,0.0420,0.6253,0.0684,0.2676,0.1220,0.0176
 gmm_classifier,GMM class-conditional densities,18,25,0.1154,0.0553,0.6024,0.1190,0.2429,0.1591,0.0195
 tree,Decision tree,24,25,0.0740,0.0383,0.5839,0.0966,0.1922,0.0955,0.0194

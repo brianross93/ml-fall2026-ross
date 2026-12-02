@@ -1,0 +1,31 @@
+protocol,model,label,folds,ap_mean,ap_sd,roc_auc_mean,roc_auc_sd,recall_top10_mean
+spatial_6km,logreg,Logistic regression (L1/L2),15,0.218632,0.0946976,0.7264,0.0562167,0.296825
+spatial_6km,logreg_pca,Logistic regression + PCA,15,0.190459,0.0739188,0.745153,0.0484698,0.371429
+spatial_6km,nb,Naïve Bayes (Gaussian / mixed),15,0.185771,0.108059,0.683808,0.076161,0.342857
+spatial_6km,svm_linear,Support vector machine (linear),15,0.184369,0.102738,0.715483,0.0760689,0.328571
+spatial_6km,svm_rbf,Support vector machine (RBF),15,0.184266,0.0972075,0.717943,0.0498399,0.374603
+spatial_6km,mlp,Shallow neural network (MLP),15,0.183053,0.0935556,0.713309,0.102168,0.269841
+spatial_6km,gboost,Gradient boosting,15,0.144568,0.0628319,0.70691,0.0815619,0.29932
+spatial_6km,rf,Random forest,15,0.20612,0.0887888,0.738717,0.0450542,0.392063
+spatial_6km,knn,k-nearest neighbours,15,0.159802,0.0890979,0.651806,0.115426,0.235946
+spatial_6km,baseline,Prevalence baseline,15,0.0368458,0.0036014,0.5,0,0.102197
+spatial_10km,logreg,Logistic regression (L1/L2),15,0.200364,0.173443,0.751012,0.107305,0.35
+spatial_10km,logreg_pca,Logistic regression + PCA,15,0.214577,0.167201,0.749383,0.105052,0.361111
+spatial_10km,nb,Naïve Bayes (Gaussian / mixed),15,0.19451,0.140439,0.677821,0.12905,0.35
+spatial_10km,svm_linear,Support vector machine (linear),15,0.177528,0.146517,0.70221,0.11213,0.322222
+spatial_10km,svm_rbf,Support vector machine (RBF),15,0.209246,0.161354,0.754372,0.10504,0.369444
+spatial_10km,mlp,Shallow neural network (MLP),15,0.193803,0.14233,0.766498,0.105073,0.347222
+spatial_10km,gboost,Gradient boosting,15,0.135696,0.0619239,0.718784,0.0651979,0.312654
+spatial_10km,rf,Random forest,15,0.168343,0.0968074,0.722776,0.11893,0.336111
+spatial_10km,knn,k-nearest neighbours,15,0.113649,0.076732,0.658958,0.122021,0.228517
+spatial_10km,baseline,Prevalence baseline,15,0.0370168,0.00551677,0.5,0,0.102487
+random_stratified,logreg,Logistic regression (L1/L2),15,0.240563,0.134963,0.746399,0.115223,0.422222
+random_stratified,logreg_pca,Logistic regression + PCA,15,0.217593,0.108648,0.719879,0.122786,0.385714
+random_stratified,nb,Naïve Bayes (Gaussian / mixed),15,0.178115,0.0731352,0.696641,0.113384,0.369841
+random_stratified,svm_linear,Support vector machine (linear),15,0.21781,0.116338,0.729687,0.0887581,0.438095
+random_stratified,svm_rbf,Support vector machine (RBF),15,0.241263,0.0950289,0.748107,0.103825,0.430159
+random_stratified,mlp,Shallow neural network (MLP),15,0.222411,0.111109,0.761975,0.112818,0.396825
+random_stratified,gboost,Gradient boosting,15,0.159102,0.0881149,0.70851,0.0999019,0.322026
+random_stratified,rf,Random forest,15,0.175706,0.0925138,0.733245,0.103314,0.352381
+random_stratified,knn,k-nearest neighbours,15,0.117992,0.0542584,0.683337,0.0898092,0.211706
+random_stratified,baseline,Prevalence baseline,15,0.0367356,0.00285703,0.5,0,0.10333

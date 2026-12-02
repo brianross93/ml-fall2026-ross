@@ -1,0 +1,17 @@
+model,n_folds,n_unique_configs,top_config,top_config_count,mean_inner_ap,mean_outer_ap,inner_minus_outer_ap
+adaboost,25,17,"{""clf__estimator__max_depth"": 2, ""clf__learning_rate"": 1.0, ""clf__n_estimators"": 150}",3,0.195182,0.130979,0.0642021
+baseline,25,1,{},25,,0.0367973,
+gboost,25,18,"{""clf__learning_rate"": 0.3, ""clf__max_depth"": 1, ""clf__n_estimators"": 150, ""clf__subsample"": 1.0}",3,0.201857,0.12986,0.0719962
+gmm_anomaly,25,9,"{""clf__covariance_type"": ""diag"", ""clf__n_components"": 2, ""clf__reg_covar"": 0.001}",5,0.175783,0.129506,0.0462771
+gmm_classifier,25,8,"{""clf__k_background"": 1, ""clf__k_positive"": 1, ""clf__reg_covar"": 1.0}",8,0.19517,0.11541,0.0797606
+knn,25,8,"{""clf__n_neighbors"": 41, ""clf__p"": 1, ""clf__weights"": ""distance""}",11,0.169644,0.151837,0.0178064
+logreg,25,11,"{""clf__C"": 0.3, ""clf__class_weight"": null, ""clf__l1_ratio"": 1.0}",5,0.24954,0.211146,0.0383939
+logreg_kmeans,25,13,"{""clf__C"": 1.0, ""clf__class_weight"": null, ""km__n_clusters"": 8}",5,0.241062,0.20902,0.032042
+logreg_pca,25,16,"{""clf__C"": 0.1, ""clf__class_weight"": null, ""pca__n_components"": 12}",3,0.232582,0.191541,0.0410409
+logreg_poly2,25,7,"{""clf__C"": 0.01, ""clf__class_weight"": ""balanced"", ""clf__l1_ratio"": 1.0}",6,0.18547,0.140686,0.0447849
+mlp,25,11,"{""clf__activation"": ""tanh"", ""clf__alpha"": 10.0, ""clf__hidden_layer_sizes"": [8]}",6,0.217961,0.173264,0.0446975
+nb,25,3,"{""clf__bernoulli_alpha"": null, ""clf__var_smoothing"": 0.5}",22,0.170204,0.179384,-0.00917928
+rf,25,7,"{""clf__class_weight"": null, ""clf__max_features"": ""sqrt"", ""clf__min_samples_leaf"": 5}",8,0.232096,0.195998,0.0360982
+svm_linear,25,11,"{""clf__C"": 0.001, ""clf__class_weight"": ""balanced""}",6,0.226468,0.16267,0.0637982
+svm_rbf,25,7,"{""clf__C"": 0.1, ""clf__class_weight"": ""balanced"", ""clf__gamma"": 0.01}",10,0.229762,0.183127,0.0466347
+tree,25,15,"{""clf__class_weight"": null, ""clf__max_depth"": 3, ""clf__min_samples_leaf"": 20}",4,0.118192,0.0740402,0.0441513

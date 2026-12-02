@@ -1,0 +1,25 @@
+train_fraction,model,label,mean_train_cells,mean_train_pos,ap_mean,ap_sd,roc_auc_mean
+0.5,logreg,Logistic regression (L1/L2),347.2,13.4667,0.166882,0.0943006,0.657714
+0.5,logreg_pca,Logistic regression + PCA,347.2,13.4667,0.166547,0.0908053,0.676137
+0.5,nb,Naïve Bayes (Gaussian / mixed),347.2,13.4667,0.133389,0.0596896,0.602858
+0.5,svm_linear,Support vector machine (linear),347.2,13.4667,0.164761,0.103439,0.666905
+0.5,svm_rbf,Support vector machine (RBF),347.2,13.4667,0.159615,0.103629,0.664935
+0.5,mlp,Shallow neural network (MLP),347.2,13.4667,0.149993,0.0841691,0.681791
+0.5,gboost,Gradient boosting,347.2,13.4667,0.134695,0.0820457,0.672988
+0.5,rf,Random forest,347.2,13.4667,0.141092,0.101695,0.690216
+0.75,logreg,Logistic regression (L1/L2),525.467,20.0667,0.207003,0.101179,0.713385
+0.75,logreg_pca,Logistic regression + PCA,525.467,20.0667,0.195509,0.0927092,0.695655
+0.75,nb,Naïve Bayes (Gaussian / mixed),525.467,20.0667,0.165242,0.0683847,0.667387
+0.75,svm_linear,Support vector machine (linear),525.467,20.0667,0.195132,0.0961684,0.717074
+0.75,svm_rbf,Support vector machine (RBF),525.467,20.0667,0.197973,0.0951893,0.716629
+0.75,mlp,Shallow neural network (MLP),525.467,20.0667,0.174105,0.0868233,0.705863
+0.75,gboost,Gradient boosting,525.467,20.0667,0.149286,0.0640721,0.708452
+0.75,rf,Random forest,525.467,20.0667,0.204154,0.0979748,0.726011
+1,logreg,Logistic regression (L1/L2),696.8,25.6,0.218632,0.0946976,0.7264
+1,logreg_pca,Logistic regression + PCA,696.8,25.6,0.190459,0.0739188,0.745153
+1,nb,Naïve Bayes (Gaussian / mixed),696.8,25.6,0.185771,0.108059,0.683808
+1,svm_linear,Support vector machine (linear),696.8,25.6,0.184369,0.102738,0.715483
+1,svm_rbf,Support vector machine (RBF),696.8,25.6,0.184266,0.0972075,0.717943
+1,mlp,Shallow neural network (MLP),696.8,25.6,0.183053,0.0935556,0.713309
+1,gboost,Gradient boosting,696.8,25.6,0.144568,0.0628319,0.70691
+1,rf,Random forest,696.8,25.6,0.20612,0.0887888,0.738717

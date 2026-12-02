@@ -5,6 +5,7 @@
     results/figures/fig1_study_area.png        grid, labels, held-out blocks
     results/figures/fig2_model_comparison.png  average precision per model
     results/figures/fig3_score_map.png         out-of-sample scores of the selected model
+    results/figures/fig4_diagnostics.png       feature ablation and split sensitivity
 """
 from __future__ import annotations
 
@@ -104,7 +105,7 @@ def fig_model_comparison():
     selected = json.loads((C.RESULTS / "selection.json").read_text())["selected"]
     order = summary.sort_values("ap_mean").index.tolist()
     base = summary.loc["baseline", "ap_mean"]
-    fig, ax = plt.subplots(figsize=(6.6, 3.9))
+    fig, ax = plt.subplots(figsize=(6.6, max(4.2, 0.36 * len(order) + 1.0)))
     rng = np.random.default_rng(0)
     for i, m in enumerate(order):
         v = folds.loc[folds["model"] == m, "ap"].to_numpy()
@@ -165,6 +166,56 @@ def fig_score_map(cells, groups, test_groups):
     plt.close(fig)
 
 
+def fig_diagnostics():
+    sensitivity_path = C.RESULTS / "sensitivity.csv"
+    split_path = C.RESULTS / "split_sensitivity.csv"
+    if not sensitivity_path.exists() or not split_path.exists():
+        return
+    sensitivity = pd.read_csv(sensitivity_path)
+    split = pd.read_csv(split_path)
+    fig, axes = plt.subplots(1, 2, figsize=(11.8, 5.6), layout="constrained")
+    experiments = ["all inputs", "geology + geochemistry", "geology + geophysics",
+                   "geology only", "coverage only (sampling flags, sample count)"]
+    labels = ["All inputs", "Geology + Geochem", "Geology + Geophys",
+              "Geology only", "Coverage only"]
+    y = np.arange(len(experiments))
+    for name, label, color, offset in (("logreg", "LogReg", BLUE, -0.13),
+                                        ("rf", "RF", ORANGE, 0.13)):
+        part = sensitivity[(sensitivity["part"] == "A") & (sensitivity["model"] == name)]
+        part = part.set_index("experiment").reindex(experiments)
+        axes[0].errorbar(part["ap_mean"], y + offset, xerr=part["ap_sd"],
+                         fmt="o", markersize=5, color=color, linewidth=1.5, label=label)
+    axes[0].set_yticks(y, labels)
+    axes[0].invert_yaxis()
+    axes[0].set_title("Feature-group ablation", loc="left", fontsize=10.5, fontweight="bold")
+
+    models = ["logreg", "logreg_pca", "nb", "svm_linear", "svm_rbf", "mlp", "gboost", "rf"]
+    labels = ["LogReg", "LogReg + PCA", "Naïve Bayes", "Linear SVM", "RBF SVM",
+              "MLP", "Gradient boosting", "RF"]
+    y = np.arange(len(models))
+    protocols = [("random_stratified", "Random stratified (leakage risk)", ORANGE, -0.2, "s"),
+                 ("spatial_6km", "Spatial 6 km", BLUE, 0, "o"),
+                 ("spatial_10km", "Spatial 10 km", INK_2, 0.2, "^")]
+    for protocol, label, color, offset, marker in protocols:
+        part = split[split["protocol"] == protocol].set_index("model").reindex(models)
+        axes[1].errorbar(part["ap_mean"], y + offset, xerr=part["ap_sd"],
+                         fmt=marker, markersize=5, color=color, linewidth=1.5, label=label)
+    axes[1].set_yticks(y, labels)
+    axes[1].invert_yaxis()
+    axes[1].set_title("Split sensitivity: spatial generalization", loc="left",
+                      fontsize=10.5, fontweight="bold")
+    for ax in axes:
+        ax.set_xlabel("Average precision (mean ±1 SD)")
+        ax.set_xlim(left=0)
+        ax.xaxis.grid(True, color=GRID, linewidth=1)
+        ax.set_axisbelow(True)
+        ax.tick_params(length=0)
+        ax.spines["left"].set_visible(False)
+        ax.legend(loc="upper left", bbox_to_anchor=(0, -0.16), fontsize=8)
+    fig.savefig(C.FIGURES / "fig4_diagnostics.png", dpi=200, bbox_inches="tight")
+    plt.close(fig)
+
+
 def main() -> None:
     C.FIGURES.mkdir(parents=True, exist_ok=True)
     cells = pd.read_csv(C.PROCESSED / "cells.csv", index_col=0)
@@ -172,6 +223,7 @@ def main() -> None:
     fig_study_area(cells, groups, test_groups)
     fig_model_comparison()
     fig_score_map(cells, groups, test_groups)
+    fig_diagnostics()
 
 
 if __name__ == "__main__":
