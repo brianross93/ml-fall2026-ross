@@ -10,9 +10,14 @@
 from __future__ import annotations
 
 import json
+from http.client import HTTPException
+from urllib.parse import urlencode
+from urllib.request import urlopen
 
 import matplotlib
 matplotlib.use("Agg")
+import matplotlib.image as mpimg
+import matplotlib.patheffects as patheffects
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
@@ -72,8 +77,96 @@ def _limits(ax, cells):
     ax.set_ylim(cells["y_center"].min() / 1000 - 1, cells["y_center"].max() / 1000 + 1)
 
 
+def _load_usgs_imagery(xmin_m, ymin_m, xmax_m, ymax_m,
+                       cache_path=C.PROCESSED / "study_area_usgs_imagery.jpg"):
+    """Read the cached UTM basemap, or fetch it; imagery is optional offline."""
+    try:
+        if not cache_path.exists():
+            params = urlencode({
+                "bbox": f"{xmin_m},{ymin_m},{xmax_m},{ymax_m}",
+                "bboxSR": "26913", "imageSR": "26913", "size": "900,1093",
+                "format": "jpg", "f": "image",
+            })
+            url = ("https://basemap.nationalmap.gov/arcgis/rest/services/"
+                   "USGSImageryOnly/MapServer/export")
+            with urlopen(f"{url}?{params}", timeout=30) as response:
+                content = response.read()
+            cache_path.parent.mkdir(parents=True, exist_ok=True)
+            cache_path.write_bytes(content)
+        return mpimg.imread(cache_path)
+    except (OSError, ValueError, HTTPException):
+        return None
+
+
 def fig_study_area(cells, groups, test_groups):
-    fig, ax = plt.subplots(figsize=(6.4, 6.6))
+    fig, axes = plt.subplots(1, 2, figsize=(10.2, 5.8), dpi=200)
+    fig.subplots_adjust(left=0.055, right=0.985, bottom=0.25, top=0.90, wspace=0.15)
+    xmin_m = cells["x_center"].min() - 1000
+    xmax_m = cells["x_center"].max() + 1000
+    ymin_m = cells["y_center"].min() - 1000
+    ymax_m = cells["y_center"].max() + 1000
+    img = _load_usgs_imagery(xmin_m, ymin_m, xmax_m, ymax_m)
+    context = axes[0]
+    if img is not None:
+        context.imshow(img, extent=[xmin_m / 1000, xmax_m / 1000,
+                                    ymin_m / 1000, ymax_m / 1000],
+                       origin="upper", zorder=0)
+    else:
+        context.set_facecolor("#eeede9")
+
+    # Apply the halo only here; analytical block outlines remain unchanged.
+    _test_outline(context, cells, test_groups, groups)
+    for patch in context.patches:
+        patch.set_edgecolor(SURFACE)
+        patch.set_linewidth(1.1)
+        patch.set_path_effects([patheffects.withStroke(linewidth=2.2, foreground=INK)])
+    context.add_patch(Rectangle(
+        (cells["x_center"].min() / 1000, cells["y_center"].min() / 1000),
+        (xmax_m - xmin_m - 2000) / 1000, (ymax_m - ymin_m - 2000) / 1000,
+        fill=False, edgecolor=SURFACE, linewidth=0.8, linestyle=(0, (4, 3)),
+        path_effects=[patheffects.withStroke(linewidth=1.5, foreground=INK)]))
+    halo = [patheffects.withStroke(linewidth=2.2, foreground=INK)]
+    context.annotate("Taylor Park Res.", (362.4, 4298.9), xytext=(-6, 5),
+                     textcoords="offset points", ha="right", fontsize=8,
+                     color="white", path_effects=halo, zorder=4)
+    context.scatter([371.6], [4290.5], s=9, color="white", edgecolor=INK,
+                    linewidth=0.4, zorder=4)
+    context.annotate("Tincup", (371.6, 4290.5), xytext=(5, -2),
+                     textcoords="offset points", va="center", fontsize=8,
+                     color="white", path_effects=halo, zorder=4)
+
+    locator = context.inset_axes([0.62, 0.72, 0.35, 0.25])
+    locator.set_facecolor(SURFACE)
+    locator.patch.set_alpha(0.92)
+    for spine in locator.spines.values():
+        spine.set_visible(True)
+        spine.set_color(INK_2)
+        spine.set_linewidth(0.6)
+    locator.add_patch(Rectangle((-109.05, 37.00), 7.01, 4.00,
+                                facecolor="#eeede9", edgecolor=INK_2, linewidth=0.6))
+    locator.add_patch(Rectangle((C.LON_MIN, C.LAT_MIN), C.LON_MAX - C.LON_MIN,
+                                C.LAT_MAX - C.LAT_MIN, facecolor=ORANGE,
+                                edgecolor=INK, linewidth=0.6))
+    for name, lon, lat, offset, align in (
+            ("Denver", -104.99, 39.74, (3, -1), "left"),
+            ("Gunnison", -106.93, 38.55, (3, -9), "left")):
+        locator.plot(lon, lat, ".", color=INK_2, markersize=2.5)
+        locator.annotate(name, (lon, lat), xytext=offset, textcoords="offset points",
+                         fontsize=6.5, ha=align, va="center", color=INK_2)
+    locator.text(-108.75, 40.55, "Colorado", fontsize=6.5, color=INK_2)
+    locator.set_xlim(-109.35, -101.74)
+    locator.set_ylim(36.70, 41.30)
+    locator.set_aspect("equal")
+    locator.set_xticks([])
+    locator.set_yticks([])
+    _limits(context, cells)
+    _km(context)
+    context.set_title("(a) Regional satellite context\n(USGS National Map)", loc="left",
+                      fontsize=10, fontweight="bold")
+    context.text(0, -0.145, "Imagery: USGS The National Map (public domain)",
+                 transform=context.transAxes, fontsize=6.5, color=INK_2, va="top")
+
+    ax = axes[1]
     _squares(ax, cells[~cells["in_study"]], color="#f0efec")
     _squares(ax, cells[cells["in_study"]], color=NEUTRAL)
     _test_outline(ax, cells, test_groups, groups)
@@ -92,10 +185,13 @@ def fig_study_area(cells, groups, test_groups):
     ax.plot([], [], color=INK, linewidth=1.0, label="Held-out test blocks (6 km)")
     _limits(ax, cells)
     _km(ax)
-    ax.legend(loc="upper center", bbox_to_anchor=(0.5, -0.1), ncol=1, fontsize=8.5)
-    ax.set_title("Study cells, gold labels and the held-out blocks", loc="left",
-                 fontsize=10.5, fontweight="bold")
-    fig.savefig(C.FIGURES / "fig1_study_area.png", dpi=200, bbox_inches="tight")
+    ax.set_ylabel("")
+    handles, labels = ax.get_legend_handles_labels()
+    fig.legend(handles, labels, loc="lower center", bbox_to_anchor=(0.5, 0.015),
+               ncol=2, fontsize=8, columnspacing=1.8, handletextpad=0.6)
+    ax.set_title("(b) Study cells, gold labels\nand held-out blocks", loc="left",
+                 fontsize=10, fontweight="bold")
+    fig.savefig(C.FIGURES / "fig1_study_area.png", dpi=200)
     plt.close(fig)
 
 

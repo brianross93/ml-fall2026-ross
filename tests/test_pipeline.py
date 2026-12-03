@@ -15,7 +15,7 @@ from sklearn.pipeline import Pipeline
 from threadpoolctl import threadpool_limits
 
 from src import config as C
-from src import course_metrics, diagnostics, splits
+from src import course_metrics, diagnostics, make_figures, splits
 from src.evaluate import fit_tuned, paired_difference, summarise
 from src.models import MixedNaiveBayes, SIMPLICITY_ORDER, catalogue, load_cells, scores
 from src.run_experiments import development_set, select_model
@@ -23,6 +23,35 @@ from src.run_experiments import development_set, select_model
 MODEL_NAMES = ["baseline", "logreg", "logreg_poly2", "logreg_kmeans", "knn", "tree",
                "rf", "adaboost", "gmm_classifier", "gmm_anomaly", "nb", "svm_linear",
                "svm_rbf", "mlp", "logreg_pca", "gboost"]
+
+
+@pytest.mark.parametrize("with_imagery", [True, False])
+def test_study_area_renders(with_imagery, tmp_path, monkeypatch):
+    cells = pd.read_csv(C.PROCESSED / "cells.csv", index_col=0)
+    groups, test_groups = splits.development_test_split(cells)
+    image = np.full((12, 10, 3), 0.3) if with_imagery else None
+    monkeypatch.setattr(make_figures, "_load_usgs_imagery", lambda *args: image)
+    monkeypatch.setattr(C, "FIGURES", tmp_path)
+    figures_before = make_figures.plt.get_fignums()
+    make_figures.fig_study_area(cells, groups, test_groups)
+    output = make_figures.mpimg.imread(tmp_path / "fig1_study_area.png")
+    assert output.shape[:2] == (1160, 2040)
+    assert np.isfinite(output).all()
+    assert output.std() > 0.01
+    assert make_figures.plt.get_fignums() == figures_before
+
+
+def test_usgs_imagery_uses_cache(tmp_path, monkeypatch):
+    cache = tmp_path / "imagery.jpg"
+    make_figures.plt.imsave(cache, np.full((12, 10, 3), 0.3))
+    expected = make_figures.mpimg.imread(cache)
+
+    def no_network(*args, **kwargs):
+        pytest.fail("An existing imagery cache must not trigger a network request")
+
+    monkeypatch.setattr(make_figures, "urlopen", no_network)
+    actual = make_figures._load_usgs_imagery(0, 0, 1000, 1000, cache_path=cache)
+    np.testing.assert_array_equal(actual, expected)
 
 
 @pytest.fixture(scope="module", autouse=True)

@@ -9,6 +9,12 @@ download. The raw files are not committed: together they are about 135 MB, and
 the repository keeps access instructions instead. To rebuild `cells.csv`, place
 the raw files as listed below and run `python -m src.build_dataset`.
 
+`data/processed/study_area_usgs_imagery.jpg` is the public-domain USGS The
+National Map satellite basemap cached for Figure 1 (`USGSImageryOnly`,
+NAD83 / UTM zone 13N). `src/make_figures.py` auto-fetches it if absent;
+the local cache is not committed. If imagery is unavailable, Figure 1 uses
+a neutral background.
+
 ## Raw files and where they go
 
 | Path under `data/raw/` | Source | Used for |
