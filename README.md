@@ -1,7 +1,9 @@
 # Gold Occurrence Classification, Taylor Park and Gunnison, Colorado
 
 **Author:** Brian Ross
-**Course project:** Machine Learning, Fall 2026 (current milestone: 3)
+**Course project:** Machine Learning, Fall 2026
+
+[Milestone 4 presentation (PowerPoint)](slides/Brian_Ross_Milestone_4_Presentation.pptx)
 
 Which machine learning technique best ranks 1 km grid cells for documented
 bedrock gold when the cells lie in ground the model has not seen? A second
